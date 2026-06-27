@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact | Zohaib Ahmed{% endblock %}
+
+{% block content %}
+<section class="section" >
+    <div class="container" >
+        <h2 class="section-title">Get In Touch</h2>
+        
+        {% if contact %}
+            <div class="cartoon-card">
+                <h3>Email Me</h3>
+                <p class="institution" style="font-size: 1.2rem; margin-bottom: 20px;">
+                    <a href="mailto:{{ contact.email }}" style="color: #0369a1;">{{ contact.email }}</a>
+                </p>
+                
+                <h3>Connect on GitHub</h3>
+                <p style="margin-top: 5px;">
+                    <a href="{{ contact.github_link }}" target="_blank" class="btn" style="margin-top: 10px;">Visit GitHub Profile ➔</a>
+                </p>
+            </div>
+        {% else %}
+            <div class="cartoon-card">
+                <p>No contact details have been published to the database yet.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
